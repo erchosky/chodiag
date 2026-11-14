@@ -1,10 +1,12 @@
 # Chodiag
 
-¿El PC va raro y no tienes ni idea de por dónde empezar? **Chodiag** revisa hardware, estabilidad, red, streaming y eventos de Windows, y prepara un informe con las sospechas y las primeras cosas que probar.
+Diagnóstico portable para Windows: reúne información de hardware, estabilidad, red y eventos del sistema y la convierte en informes con evidencias y pasos de revisión.
 
-Es portable y trabaja en **modo lectura**: mirar, explicar y darte un plan. Si faltan datos, lo dice; que el PC se haya pegado un pantallazo no significa que ya sepamos quién tiene la culpa.
+Trabaja en modo lectura. Las conclusiones dependen de los datos disponibles y deben interpretarse junto con las limitaciones de cada comprobación.
 
-Abre primero el HTML: arriba está lo que importa, después el plan de ataque y al final el detalle técnico para quien quiera meterse hasta el fondo.
+[Estado del proyecto](#estado-del-proyecto) · [Cómo preparar el proyecto](#cómo-preparar-el-proyecto) · [Uso de la aplicación](#uso-de-la-aplicación) · [Qué mira](#qué-mira) · [Qué deja quieto](#qué-deja-quieto) · [Modos](#modos)
+
+---
 
 ## Estado del proyecto
 
@@ -58,7 +60,7 @@ Arquitectura resumida:
 
 No existe despliegue a servidor: la distribucion prevista es un ZIP portable para Windows. Para retomar el desarrollo, revisar primero `CHANGELOG.md`, `docs/REFACTOR_PLAN.md` y `docs/ARCHIVE_REPORT_2026-07-22.md`; después restaurar en modo locked, ejecutar toda la validación y probar los dos modos en una máquina Windows.
 
-## Usarlo sin dar mil vueltas
+## Uso de la aplicación
 
 1. Descomprime el ZIP.
 2. Click derecho en `Chodiag.exe` y ejecuta como administrador.
@@ -229,7 +231,7 @@ No realiza lectura profunda de salud interna del disco, no instala servicios de 
 - No subas informes publicamente sin revisarlos.
 - `--full-private-data` debe usarse solo si sabes con quien vas a compartir el resultado.
 
-## Network Health
+## Salud de la red
 
 Chodiag ejecuta tests offline salvo `--skip-network` o `--safe-mode`:
 
@@ -252,13 +254,13 @@ Con `--online` o diagnóstico completo puede hacer pruebas ligeras contra Cloudf
 
 Si detecta Ethernet negociado a 100 Mbps en un adaptador que parece soportar 1Gbps o más, lo marca como sospecha de cable, puerto, switch limitado o mala negociacion. No cambia propiedades del adaptador ni confirma que la tarjeta de red este rota.
 
-## Streaming Health
+## Estado para emisión de vídeo
 
 Streaming Health es una estimación orientativa. No garantiza que un PC emita perfecto: depende de OBS/Streamlabs, escena, juego, bitrate, encoder, plataforma, drivers, temperatura y red en ese momento.
 
 Evalua score general, perfiles 720p60/1080p60/1440p60/4K60, gaming + streaming, encoder probable, upload, audio/dispositivos y confidence.
 
-## Gaming / Streaming real
+## Juegos y emisión de vídeo
 
 Chodiag añade señales pensadas para stutter, cierres raros, cortes de Discord/OBS y periféricos.
 
@@ -344,7 +346,7 @@ Cada sospecha intenta separar:
 
 El HTML y el informe para ChatGPT incluyen también "Plan de ataque", "Problemas reales", "Cosas ignorables" y "Lo bueno / no tocaría primero".
 
-## Música / Matrix
+## Música y efecto Matrix
 
 La intro Matrix es visual y no afecta al diagnóstico.
 
@@ -390,7 +392,7 @@ Chodiag.exe --no-pause
 Chodiag.exe --output C:\Ruta\Informes
 ```
 
-## Cosas que hay que tener claras
+## Limitaciones de interpretación
 
 - No sustituye diagnóstico manual.
 - No confirma causas al 100%.
@@ -401,7 +403,7 @@ Chodiag.exe --output C:\Ruta\Informes
 - El EXE no esta firmado; Windows SmartScreen puede avisar.
 - El namespace interno historico sigue siendo `ChoskyDiag`; el producto, binario, informes y textos de usuario son `Chodiag`.
 
-## Repositorio vs ZIP portable
+## Código fuente y distribución portable
 
 El repositorio no incluye `assets/soundtrack.mp3`: es música aportada por el usuario y sus derechos de redistribucion no estan confirmados (`.gitignore` la excluye). Si la copias localmente en `assets/`, `scripts/package-private.sh` la incluye en tu ZIP portable privado.
 
