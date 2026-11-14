@@ -1,6 +1,6 @@
 # Chodiag
 
-Para cuando el PC va raro y toca averiguar por dónde vienen los tiros. Chodiag revisa hardware, estabilidad, red, streaming y eventos de Windows, y te prepara un informe con las sospechas y qué probar primero.
+¿El PC va raro y no tienes ni idea de por dónde empezar? **Chodiag** revisa hardware, estabilidad, red, streaming y eventos de Windows, y prepara un informe con las sospechas y las primeras cosas que probar.
 
 Es portable y trabaja en **modo lectura**: mirar, explicar y darte un plan. Si faltan datos, lo dice; que el PC se haya pegado un pantallazo no significa que ya sepamos quién tiene la culpa.
 
