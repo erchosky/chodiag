@@ -1,5 +1,10 @@
 # Chodiag
 
+Cuando un PC empieza a hacer cosas raras, muchas veces no sabes si el problema viene de la gráfica, la RAM, la red o Windows. La idea de Chodiag es tener una herramienta portable que reúna la información en vez de abrir mil utilidades distintas.
+
+Revisa hardware, estabilidad, conexiones y eventos del sistema y prepara un informe con las cosas que ha encontrado y lo que conviene comprobar. No cambia la configuración ni intenta arreglar nada por su cuenta. Sigue en beta y hay cosas que necesitan probarse en más PCs.
+
+
 Diagnóstico portable para Windows: reúne información de hardware, estabilidad, red y eventos del sistema y la convierte en informes con evidencias y pasos de revisión.
 
 Trabaja en modo lectura. Las conclusiones dependen de los datos disponibles y deben interpretarse junto con las limitaciones de cada comprobación.
