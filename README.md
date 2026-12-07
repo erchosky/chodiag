@@ -13,6 +13,10 @@ Trabaja en modo lectura. Las conclusiones dependen de los datos disponibles y de
 
 ---
 
+## Por dónde empezaría
+
+Cuando intento entender por qué falla un PC, lo primero que miro es qué pudo leer la aplicación y qué comprobaciones se quedaron a medias. Dejé separados los modos de diagnóstico y los archivos que salen de cada uno para que puedas ir al informe que te interesa y encontrar la evidencia detrás del aviso.
+
 ## Estado del proyecto
 
 La versión actual es `0.8.19-private` (ver `CHANGELOG.md`). El producto principal esta implementado, compila y dispone de una suite de regresion (69 tests) que se ejecuta en CI. Sigue siendo una beta privada: necesita validación adicional en varios PCs Windows, el ejecutable no esta firmado y los diagnósticos completos dependen de APIs y herramientas integradas de Windows.
