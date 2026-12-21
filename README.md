@@ -53,7 +53,7 @@ Para una compilación portable privada de producción:
 ./scripts/package-private.sh
 ```
 
-El script publica un EXE autocontenido `win-x64`, genera `dist/Chodiag-portable-win-x64.zip` y comprueba que no incluya PDB, dumps, informes/logs reales ni artefactos auxiliares privados. El ZIP de archivo de código fuente descrito en `docs/ARCHIVE_REPORT_2026-07-22.md` es distinto del ZIP portable.
+El script publica un EXE autocontenido `win-x64`, genera `dist/Chodiag-portable-win-x64.zip` y comprueba que no incluya PDB, dumps, informes/logs reales ni artefactos auxiliares privados.
 
 No hay `.env` que configurar. `.env.example` documenta expresamente esta ausencia y sirve como recordatorio para no introducir secretos en futuras versiones.
 
@@ -67,7 +67,7 @@ Arquitectura resumida:
 - `src/ChoskyDiag/Packaging`: validación de salidas y support-pack.
 - `tests/Chodiag.Tests`: pruebas unitarias y de regresion.
 
-No existe despliegue a servidor: la distribucion prevista es un ZIP portable para Windows. Para retomar el desarrollo, revisar primero `CHANGELOG.md`, `docs/REFACTOR_PLAN.md` y `docs/ARCHIVE_REPORT_2026-07-22.md`; después restaurar en modo locked, ejecutar toda la validación y probar los dos modos en una máquina Windows.
+No existe despliegue a servidor: la distribucion prevista es un ZIP portable para Windows. Para retomar el desarrollo, revisar primero `CHANGELOG.md` y `docs/REFACTOR_PLAN.md`; después restaurar en modo locked, ejecutar toda la validación y probar los dos modos en una máquina Windows.
 
 ## Uso de la aplicación
 
