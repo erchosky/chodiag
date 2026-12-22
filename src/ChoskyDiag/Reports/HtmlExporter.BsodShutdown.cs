@@ -7,7 +7,7 @@ public sealed partial class HtmlExporter
 {
     private static void AppendBsodShutdownReasoning(StringBuilder sb, BsodShutdownReasoningReport report)
     {
-        sb.AppendLine("<section id=\"reinicios\"><h2>Interpretación de Reinicios y Pantallazos</h2>");
+        sb.AppendLine("<section id=\"reinicios\"><h2>Reinicios y pantallazos</h2>");
         sb.AppendLine("<div class=\"card\">");
         sb.AppendLine($"<p><span class=\"badge\">{H(report.State)}</span></p>");
         sb.AppendLine("<div class=\"twocol compact\">");

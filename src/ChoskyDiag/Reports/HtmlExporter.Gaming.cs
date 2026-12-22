@@ -25,7 +25,7 @@ public sealed partial class HtmlExporter
         }
         sb.AppendLine("</table></section>");
 
-        sb.AppendLine("<section><h2>Overlay & Gaming Risk Radar</h2>");
+        sb.AppendLine("<section><h2>Programas que se superponen al juego</h2>");
         sb.AppendLine($"<p class=\"section-note\">{H(gaming.OverlayRisk.Message)}</p>");
         sb.AppendLine("<table><tr><th>Proceso</th><th>Categoría</th><th>RAM</th><th>Riesgo</th><th>Por qué importa</th><th>Disparador</th></tr>");
         if (gaming.OverlayRisk.Items.Count == 0)
@@ -38,7 +38,7 @@ public sealed partial class HtmlExporter
         }
         sb.AppendLine("</table><div class=\"card\"><p>Esto no significa que esté mal. Son sospechosos habituales si el juego se cierra, hay stutter o Discord/OBS se corta.</p></div></section>");
 
-        sb.AppendLine("<section><h2>Throttling / Rendimiento bajo carga</h2><section class=\"grid\">");
+        sb.AppendLine("<section><h2>Rendimiento bajo carga</h2><section class=\"grid\">");
         Card(sb, "Estado", gaming.Throttling.State);
         Card(sb, "CPU temp", FormatSensor(gaming.Throttling.CpuTemperatureCelsius, "C"));
         Card(sb, "CPU clock", FormatSensor(gaming.Throttling.CpuClockMhz, "MHz"));
@@ -71,7 +71,7 @@ public sealed partial class HtmlExporter
     private static void AppendGamingHardwareIntelligencePremium(StringBuilder sb, DiagnosticSnapshot snapshot)
     {
         var hardware = snapshot.GamingHardware;
-        sb.AppendLine("<section><h2>Inteligencia gaming/hardware</h2>");
+        sb.AppendLine("<section><h2>Hardware y juegos</h2>");
         sb.AppendLine("<section class=\"grid\">");
         Card(sb, "GPU Core", hardware.GpuHotspotDelta.CoreTemperatureCelsius is null ? "N/D" : $"{hardware.GpuHotspotDelta.CoreTemperatureCelsius:0.0} C");
         Card(sb, "GPU Hotspot", hardware.GpuHotspotDelta.HotspotTemperatureCelsius is null ? "N/D" : $"{hardware.GpuHotspotDelta.HotspotTemperatureCelsius:0.0} C");

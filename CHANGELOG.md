@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## Sin publicar - 2026-12-22
+
+Estado: rediseño del informe HTML. El diagnóstico y las puntuaciones no cambian.
+
+### Changed
+
+- Informe HTML más sobrio y legible: sin degradados ni brillos, un solo menú por tamaño de pantalla, tablas que no ensanchan la página y versión para imprimir.
+- El radar pasa a ser una lista de barras por áreas, de peor a mejor, con la puntuación escrita.
+- Las barras de puntuación usan rojo o ámbar cuando la nota es baja (antes salían siempre en verde).
+
+### Fixed
+
+- Faltaba la etiqueta `viewport`: en el móvil el informe se veía en miniatura.
+
+### Added
+
+- `ExampleReportTests`: pasa un PC inventado por el motor real y, con `CHODIAG_EXAMPLE_REPORT`, guarda el informe.
+
 ## v0.8.19-private - 2026-09-29
 
 Estado: actualización de plataforma, sin cambios funcionales.

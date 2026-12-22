@@ -1,29 +1,66 @@
 # Chodiag
 
+**Por qué tu PC hace cosas raras, contado en un informe que se entiende y sin tocar nada.**
+
+![Informe de Chodiag con la puntuación general y las áreas de peor a mejor](docs/capturas/informe.webp)
+
+| Estado | Dónde funciona | Hecho con |
+| --- | --- | --- |
+| 👉🏼👈🏻 A medias | Windows 10 y 11 (x64), portable | C#, .NET 10, WMI y LibreHardwareMonitor |
+
 Cuando un PC empieza a hacer cosas raras, muchas veces no sabes si el problema viene de la gráfica, la RAM, la red o Windows. La idea de Chodiag es tener una herramienta portable que reúna la información en vez de abrir mil utilidades distintas.
 
 Revisa hardware, estabilidad, conexiones y eventos del sistema y prepara un informe con las cosas que ha encontrado y lo que conviene comprobar. No cambia la configuración ni intenta arreglar nada por su cuenta. Sigue en beta y hay cosas que necesitan probarse en más PCs.
-
 
 Diagnóstico portable para Windows: reúne información de hardware, estabilidad, red y eventos del sistema y la convierte en informes con evidencias y pasos de revisión.
 
 Trabaja en modo lectura. Las conclusiones dependen de los datos disponibles y deben interpretarse junto con las limitaciones de cada comprobación.
 
-[Estado del proyecto](#estado-del-proyecto) · [Cómo preparar el proyecto](#cómo-preparar-el-proyecto) · [Uso de la aplicación](#uso-de-la-aplicación) · [Qué mira](#qué-mira) · [Qué deja quieto](#qué-deja-quieto) · [Modos](#modos)
+[Así se ve](#así-se-ve) · [Qué puedes hacer](#qué-puedes-hacer) · [Por dónde empezaría](#por-dónde-empezaría) · [Cómo arrancarlo](#cómo-arrancarlo) · [Estado del proyecto](#estado-del-proyecto) · [Uso de la aplicación](#uso-de-la-aplicación) · [Qué deja quieto](#qué-deja-quieto) · [Modos](#modos)
 
----
+## Así se ve
+
+**Plan de ataque**
+
+![Pasos recomendados con la evidencia de cada uno](docs/capturas/plan.webp)
+
+**Sospechas**
+
+![Sospechas con lo que apunta a favor y en contra](docs/capturas/sospechas.webp)
+
+**En el móvil**
+
+<img src="docs/capturas/movil.webp" alt="El informe abierto en un móvil" width="300">
+
+*Informe generado por el motor real a partir de un PC inventado. La recogida de datos solo funciona en Windows.*
+
+## Qué puedes hacer
+
+- Hardware, Windows, placa base, BIOS, CPU, GPU y RAM.
+- Temperaturas y sensores disponibles.
+- Discos, espacio, carpetas grandes y eventos de almacenamiento en modo lectura.
+- Drivers GPU.
+- BSOD, minidumps listados sin copiarlos y Visor de eventos.
+- En modo completo, genera dxdiag/msinfo/powercfg/batteryreport como artefactos locales con timeout y resume lo importante en los informes.
+- Evidencias técnicas separadas por importancia: eventos que importan, probable ruido, eventos que requieren contexto y crashes de aplicaciones.
+- Network Health con latencia, jitter, packet loss, DNS, upload, link speed Ethernet y diagnóstico gaming/streaming.
+- Streaming Health con perfiles 720p60, 1080p60, 1440p60 y 4K60.
+- USB/periféricos inestables: reconexiones repetidas, PnP, hubs, audio USB, capturadoras y cámaras si Windows lo expone.
+- Overlay & Gaming Risk Radar: overlays, anticheats, OC/monitorización, periféricos/RGB, audio virtual y herramientas streaming.
+- Inteligencia gaming/hardware: delta GPU Core/Hotspot, apps con aceleración gráfica y topología USB simplificada como contexto.
+- Throttling prudente: señales térmicas/power/clocks desde sensores disponibles, sin inventar cuando faltan datos.
+- Diagnóstico avanzado Windows/gaming: TDR/GPU reset, OOM/memoria virtual, correlaciones de crashes, Hz de monitor, uptime largo, Kernel-Processor-Power 37 y bufferbloat.
+- Casos reales extra de soporte: WHEA/XMP, juegos en HDD, OneDrive, doble antivirus, SSD ahogado, RAM mezclada, BIOS antigua y Windows Update/TiWorker.
+- Dispositivos conectados, audio, video y capturadoras.
+- Reasoning Engine local con Top Suspects, Knowledge Base y descartes prudentes.
+- Plan de ataque seguro y reversible en formato playbook: señal detectada, traducción humana, evidencia, prueba segura, cómo interpretar si mejora, qué hacer si no mejora y qué NO queda confirmado.
+- Informes HTML, TXT colega, TXT técnico, TXT para ChatGPT, JSON, manifiesto de privacidad y log.
 
 ## Por dónde empezaría
 
 Cuando intento entender por qué falla un PC, lo primero que miro es qué pudo leer la aplicación y qué comprobaciones se quedaron a medias. Dejé separados los modos de diagnóstico y los archivos que salen de cada uno para que puedas ir al informe que te interesa y encontrar la evidencia detrás del aviso.
 
-## Estado del proyecto
-
-La versión actual es `0.8.19-private` (ver `CHANGELOG.md`). El producto principal esta implementado, compila y dispone de una suite de regresion (69 tests) que se ejecuta en CI. Sigue siendo una beta privada: necesita validación adicional en varios PCs Windows, el ejecutable no esta firmado y los diagnósticos completos dependen de APIs y herramientas integradas de Windows.
-
-No usa base de datos, autenticacion, almacenamiento remoto ni variables de entorno. Las únicas comunicaciones externas opcionales son las pruebas de red contra Cloudflare y el enlace oficial de descarga de NVIDIA; no hay telemetría ni subida automatica de informes.
-
-## Cómo preparar el proyecto
+## Cómo arrancarlo
 
 Requisitos:
 
@@ -39,6 +76,12 @@ dotnet restore ChoskyDiag.sln --locked-mode
 dotnet build ChoskyDiag.sln -c Release --no-restore
 dotnet test --solution ChoskyDiag.sln -c Release --no-build
 dotnet format ChoskyDiag.sln --verify-no-changes --no-restore
+```
+
+Para ver un informe de ejemplo sin tener un Windows delante (los datos son inventados, el motor es el de verdad):
+
+```bash
+CHODIAG_EXAMPLE_REPORT="$PWD/ejemplo.html" dotnet test --solution ChoskyDiag.sln -c Release
 ```
 
 Para iniciar desde código en Windows:
@@ -69,6 +112,12 @@ Arquitectura resumida:
 
 No existe despliegue a servidor: la distribucion prevista es un ZIP portable para Windows. Para retomar el desarrollo, revisar primero `CHANGELOG.md` y `docs/REFACTOR_PLAN.md`; después restaurar en modo locked, ejecutar toda la validación y probar los dos modos en una máquina Windows.
 
+## Estado del proyecto
+
+La versión actual es `0.8.19-private` (ver `CHANGELOG.md`). El producto principal esta implementado, compila y dispone de una suite de regresion (70 tests) que se ejecuta en CI. Sigue siendo una beta privada: necesita validación adicional en varios PCs Windows, el ejecutable no esta firmado y los diagnósticos completos dependen de APIs y herramientas integradas de Windows.
+
+No usa base de datos, autenticacion, almacenamiento remoto ni variables de entorno. Las únicas comunicaciones externas opcionales son las pruebas de red contra Cloudflare y el enlace oficial de descarga de NVIDIA; no hay telemetría ni subida automatica de informes.
+
 ## Uso de la aplicación
 
 1. Descomprime el ZIP.
@@ -81,28 +130,6 @@ El menú permite:
 
    - `[1] Diagnostico normal`
    - `[2] Diagnostico completo`
-
-## Qué mira
-
-- Hardware, Windows, placa base, BIOS, CPU, GPU y RAM.
-- Temperaturas y sensores disponibles.
-- Discos, espacio, carpetas grandes y eventos de almacenamiento en modo lectura.
-- Drivers GPU.
-- BSOD, minidumps listados sin copiarlos y Visor de eventos.
-- En modo completo, genera dxdiag/msinfo/powercfg/batteryreport como artefactos locales con timeout y resume lo importante en los informes.
-- Evidencias técnicas separadas por importancia: eventos que importan, probable ruido, eventos que requieren contexto y crashes de aplicaciones.
-- Network Health con latencia, jitter, packet loss, DNS, upload, link speed Ethernet y diagnóstico gaming/streaming.
-- Streaming Health con perfiles 720p60, 1080p60, 1440p60 y 4K60.
-- USB/periféricos inestables: reconexiones repetidas, PnP, hubs, audio USB, capturadoras y cámaras si Windows lo expone.
-- Overlay & Gaming Risk Radar: overlays, anticheats, OC/monitorización, periféricos/RGB, audio virtual y herramientas streaming.
-- Inteligencia gaming/hardware: delta GPU Core/Hotspot, apps con aceleración gráfica y topología USB simplificada como contexto.
-- Throttling prudente: señales térmicas/power/clocks desde sensores disponibles, sin inventar cuando faltan datos.
-- Diagnóstico avanzado Windows/gaming: TDR/GPU reset, OOM/memoria virtual, correlaciones de crashes, Hz de monitor, uptime largo, Kernel-Processor-Power 37 y bufferbloat.
-- Casos reales extra de soporte: WHEA/XMP, juegos en HDD, OneDrive, doble antivirus, SSD ahogado, RAM mezclada, BIOS antigua y Windows Update/TiWorker.
-- Dispositivos conectados, audio, video y capturadoras.
-- Reasoning Engine local con Top Suspects, Knowledge Base y descartes prudentes.
-- Plan de ataque seguro y reversible en formato playbook: señal detectada, traducción humana, evidencia, prueba segura, cómo interpretar si mejora, qué hacer si no mejora y qué NO queda confirmado.
-- Informes HTML, TXT colega, TXT técnico, TXT para ChatGPT, JSON, manifiesto de privacidad y log.
 
 ## Qué deja quieto
 
@@ -227,18 +254,6 @@ Visor de eventos:
 Chodiag revisa espacio, tipo de disco, eventos de almacenamiento y señales visibles de disco.
 
 No realiza lectura profunda de salud interna del disco, no instala servicios de disco y no modifica unidades.
-
-## Privacidad
-
-- El modo normal enmascara datos sensibles de forma conservadora.
-- El JSON normal también se genera desde datos enmascarados: IPs privadas, IPv6 globales, gateway, DNS, MACs, rutas de usuario, nombre de usuario y seriales se ocultan o se reducen.
-- El nombre del equipo y del usuario también se ocultan dentro de textos libres, como mensajes del Visor de eventos.
-- El support-pack en modo enmascarado incluye `Chodiag-redacted.log` en lugar del log bruto.
-- El modo completo puede incluir más detalle técnico, especialmente si se usa `--full-private-data`.
-- Cada ejecución genera `Chodiag-privacy-manifest.json` y `Chodiag-privacy-summary.txt`.
-- El manifiesto indica modo, versión, archivos generados, campos visibles/enmascarados y artefactos externos.
-- No subas informes publicamente sin revisarlos.
-- `--full-private-data` debe usarse solo si sabes con quien vas a compartir el resultado.
 
 ## Salud de la red
 
@@ -422,3 +437,15 @@ Checklist para una release publica del ejecutable:
 - Revisar copyright/licencia de cualquier asset.
 - Valorar firma de código para reducir avisos SmartScreen.
 - Mantener la filosofia portable y read-only.
+
+## Privacidad
+
+- El modo normal enmascara datos sensibles de forma conservadora.
+- El JSON normal también se genera desde datos enmascarados: IPs privadas, IPv6 globales, gateway, DNS, MACs, rutas de usuario, nombre de usuario y seriales se ocultan o se reducen.
+- El nombre del equipo y del usuario también se ocultan dentro de textos libres, como mensajes del Visor de eventos.
+- El support-pack en modo enmascarado incluye `Chodiag-redacted.log` en lugar del log bruto.
+- El modo completo puede incluir más detalle técnico, especialmente si se usa `--full-private-data`.
+- Cada ejecución genera `Chodiag-privacy-manifest.json` y `Chodiag-privacy-summary.txt`.
+- El manifiesto indica modo, versión, archivos generados, campos visibles/enmascarados y artefactos externos.
+- No subas informes publicamente sin revisarlos.
+- `--full-private-data` debe usarse solo si sabes con quien vas a compartir el resultado.

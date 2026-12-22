@@ -11,7 +11,7 @@ public sealed partial class HtmlExporter
 {
     private static void AppendKnowledgeBasePremium(StringBuilder sb, ReasoningReport reasoning)
     {
-        sb.AppendLine("<h2>Knowledge Base Matches</h2>");
+        sb.AppendLine("<h2>Coincidencias con casos conocidos</h2>");
         if (reasoning.KnowledgeBaseMatches.Count == 0)
         {
             sb.AppendLine("<div class=\"card\"><p>No se activaron reglas conocidas con evidencia suficiente.</p></div>");

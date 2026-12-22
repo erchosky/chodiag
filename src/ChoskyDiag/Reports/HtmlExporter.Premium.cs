@@ -28,11 +28,11 @@ public sealed partial class HtmlExporter
         var networkLabel = context.Online || context.FullPrivateData ? "Test online" : context.SkipNetwork || context.SafeMode ? "Omitida" : "Test básico";
         var sb = new StringBuilder();
 
-        sb.AppendLine("<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\"><title>Chodiag</title>");
+        sb.AppendLine("<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Chodiag</title>");
         sb.AppendLine("<style>");
         sb.AppendLine(HtmlStyles.ReportCss);
-        sb.AppendLine("</style></head><body><div class=\"shell\"><aside class=\"side-nav\"><strong>Chodiag</strong><a href=\"#resumen\">Resumen</a><a href=\"#plan\">Plan</a><a href=\"#problemas\">Problemas</a><a href=\"#sospechas\">Sospechas</a><a href=\"#bueno\">Lo bueno</a><a href=\"#ruido\">Ruido</a><a href=\"#evidencias\">Evidencias</a><a href=\"#tecnica\">Técnica</a><a href=\"#top\">Arriba</a></aside><main id=\"top\">");
-        sb.AppendLine("<nav class=\"topnav\"><a href=\"#resumen\">Resumen</a><a href=\"#plan\">Plan</a><a href=\"#problemas\">Problemas</a><a href=\"#sospechas\">Sospechas</a><a href=\"#bueno\">Lo bueno</a><a href=\"#ruido\">Ruido</a><a href=\"#evidencias\">Evidencias</a><a href=\"#tecnica\">Técnica</a></nav>");
+        sb.AppendLine("</style></head><body><div class=\"shell\"><nav class=\"side-nav\" aria-label=\"Secciones\"><strong>Chodiag</strong><a href=\"#resumen\">Resumen</a><a href=\"#plan\">Plan</a><a href=\"#problemas\">Problemas</a><a href=\"#sospechas\">Sospechas</a><a href=\"#bueno\">Lo bueno</a><a href=\"#ruido\">Ruido</a><a href=\"#evidencias\">Evidencias</a><a href=\"#tecnica\">Técnica</a><a href=\"#top\">Arriba</a></nav><main id=\"top\">");
+        sb.AppendLine("<nav class=\"topnav\" aria-label=\"Secciones\"><a href=\"#resumen\">Resumen</a><a href=\"#plan\">Plan</a><a href=\"#problemas\">Problemas</a><a href=\"#sospechas\">Sospechas</a><a href=\"#bueno\">Lo bueno</a><a href=\"#ruido\">Ruido</a><a href=\"#evidencias\">Evidencias</a><a href=\"#tecnica\">Técnica</a></nav>");
 
         sb.AppendLine("<section id=\"resumen\" class=\"hero premium-hero\">");
         sb.AppendLine($"<div class=\"gauge\" style=\"--score:{current.Score}\" data-score=\"{current.Score}/100\"></div>");
@@ -52,7 +52,7 @@ public sealed partial class HtmlExporter
         MetricCard(sb, "Gaming/Streaming", streaming);
         MetricCard(sb, "Problema principal", new HealthCard(current.Score, reasoning.TopSuspects.FirstOrDefault()?.Title ?? "No destacado", reasoning.TopSuspects.FirstOrDefault()?.WhyItMatters ?? "Sin sospechoso principal claro con evidencias suficientes."));
         sb.AppendLine("</section>");
-        AppendRadarChart(sb, result);
+        AppendAreaScores(sb, result);
 
         sb.AppendLine("<section id=\"plan\"><h2>Plan de ataque de Chosky</h2>");
         if (attackPlan.Count == 0)
@@ -154,7 +154,7 @@ public sealed partial class HtmlExporter
         sb.AppendLine("</details>");
         sb.AppendLine("</section>");
 
-        sb.AppendLine("<h2>Seguridad read-only</h2>");
+        sb.AppendLine("<h2>Qué no ha tocado Chodiag</h2>");
         sb.AppendLine("<div class=\"card security\"><p>Este informe se generó en modo solo lectura. Chodiag no borra archivos, no toca el registro, no cambia servicios, no modifica firewall, no borra logs del Visor de eventos, no instala drivers y no repara automáticamente.</p></div>");
         sb.AppendLine("<a class=\"back-top\" href=\"#top\">↑</a>");
         AppendCopyScript(sb);
@@ -182,46 +182,30 @@ public sealed partial class HtmlExporter
 
     private static void MetricCard(StringBuilder sb, string label, HealthCard card)
     {
-        sb.AppendLine($"<div class=\"metric\"><strong>{H(label)}</strong><span>{H(card.State)}</span><div class=\"bar {BarClass(100 - card.Score)}\"><i style=\"width:{ClampPercent(card.Score):0}%\"></i></div><p>{H(card.Message)}</p></div>");
+        sb.AppendLine($"<div class=\"metric\"><strong>{H(label)}</strong><span>{H(card.State)}</span><div class=\"bar {ScoreClass(card.Score)}\"><i style=\"width:{ClampPercent(card.Score):0}%\"></i></div><p>{H(card.Message)}</p></div>");
     }
 
-    private static void AppendRadarChart(StringBuilder sb, DiagnosticResult result)
+    // BarClass mide ocupación de disco; aquí lo malo es una puntuación baja.
+    private static string ScoreClass(int score) => score < 50 ? "crit" : score < 75 ? "warn" : string.Empty;
+
+    private static void AppendAreaScores(StringBuilder sb, DiagnosticResult result)
     {
-        var stability = StabilityHealthCard(result).Score;
-        var network = NetworkHealthCard(result).Score;
-        var storage = StorageHealthCard(result).Score;
-        var temperature = TemperatureScore(result);
-        var security = SecurityScore(result);
-        var gaming = GamingPowerScore(result);
-        var labels = new[]
+        var areas = new (string Label, int Score)[]
         {
-            ("Estabilidad", stability, 100d, 16d),
-            ("Red", network, 173d, 58d),
-            ("Almacenamiento", storage, 173d, 142d),
-            ("Temperatura", temperature, 100d, 184d),
-            ("Seguridad", security, 27d, 142d),
-            ("Gaming", gaming, 27d, 58d)
+            ("Estabilidad", StabilityHealthCard(result).Score),
+            ("Red", NetworkHealthCard(result).Score),
+            ("Almacenamiento", StorageHealthCard(result).Score),
+            ("Temperatura", TemperatureScore(result)),
+            ("Seguridad", SecurityScore(result)),
+            ("Gaming", GamingPowerScore(result))
         };
-        var centerX = 100d;
-        var centerY = 100d;
-        var points = labels.Select(item =>
-        {
-            var ratio = ClampPercent(item.Item2) / 100d;
-            var x = centerX + (item.Item3 - centerX) * ratio;
-            var y = centerY + (item.Item4 - centerY) * ratio;
-            return $"{x.ToString("0.0", CultureInfo.InvariantCulture)},{y.ToString("0.0", CultureInfo.InvariantCulture)}";
-        });
 
-        sb.AppendLine("<section class=\"radar-card\"><div><h2>Radar rápido</h2><p>Seis áreas para orientar la conversación sin esconder la evidencia: estabilidad, red, almacenamiento, temperatura, seguridad y potencia/gaming.</p></div>");
-        sb.AppendLine("<svg viewBox=\"0 0 200 200\" role=\"img\" aria-label=\"Radar de salud Chodiag\">");
-        sb.AppendLine("<polygon class=\"radar-grid\" points=\"100,16 173,58 173,142 100,184 27,142 27,58\"/>");
-        sb.AppendLine("<polygon class=\"radar-grid inner\" points=\"100,44 149,72 149,128 100,156 51,128 51,72\"/>");
-        sb.AppendLine($"<polygon class=\"radar-fill\" points=\"{string.Join(" ", points)}\"/>");
-        foreach (var item in labels)
+        sb.AppendLine("<section><h2>Puntuación por áreas</h2>");
+        sb.AppendLine("<p class=\"section-note\">De peor a mejor. Orienta por dónde empezar; la evidencia está más abajo.</p>");
+        foreach (var area in areas.OrderBy(area => area.Score))
         {
-            sb.AppendLine($"<text x=\"{item.Item3.ToString("0", CultureInfo.InvariantCulture)}\" y=\"{item.Item4.ToString("0", CultureInfo.InvariantCulture)}\">{H(item.Item1)} {item.Item2}/100</text>");
+            sb.AppendLine($"<div class=\"chart-row\"><span>{H(area.Label)}</span><div class=\"bar {ScoreClass(area.Score)}\" aria-hidden=\"true\"><i style=\"width:{ClampPercent(area.Score):0}%\"></i></div><b>{area.Score}/100</b></div>");
         }
-        sb.AppendLine("</svg></section>");
+        sb.AppendLine("</section>");
     }
-
 }
